@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Creative Juices Bo. Co.</title>
+<meta name="description" content="Creative Juices Bo. Co. We build cool things.">
+<meta property="og:title" content="Creative Juices Bo. Co.">
+<meta property="og:description" content="We build cool things.">
+<meta property="og:image" content="cjboco-logo.png">
+<link rel="icon" href="cjboco-logo.png">
+<style>
+  @font-face {
+    font-family: "Amatic SC";
+    src: url("amatic-sc-700.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+  }
+
+  @font-face {
+    font-family: "Archivo Narrow";
+    src: url("archivo-narrow-400.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+  }
+
+  :root {
+    --paper: #ffffff;
+    --ink: #1c2733;
+    --soft: #5d6875;
+    --juice: #ffa824;
+    --blue: #2e6da4;
+  }
+
+  * { box-sizing: border-box; margin: 0; }
+
+  html, body { height: 100%; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Archivo Narrow", "Helvetica Neue Condensed", "Arial Narrow", Helvetica, Arial, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    min-height: 100dvh;
+    overflow-x: hidden;
+    position: relative;
+  }
+
+  /* Carbonation: a few slow bubbles rising behind the content */
+  .fizz { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
+  .fizz span {
+    position: absolute;
+    bottom: -12vmin;
+    border-radius: 50%;
+    border: 2px solid var(--juice);
+    opacity: 0;
+    animation: rise linear infinite;
+  }
+  .fizz span:nth-child(1) { left: 8%;  width: 5vmin;  height: 5vmin;  animation-duration: 19s; animation-delay: 0s; }
+  .fizz span:nth-child(2) { left: 22%; width: 2vmin;  height: 2vmin;  animation-duration: 13s; animation-delay: 4s; }
+  .fizz span:nth-child(3) { left: 37%; width: 8vmin;  height: 8vmin;  animation-duration: 24s; animation-delay: 9s; }
+  .fizz span:nth-child(4) { left: 58%; width: 3vmin;  height: 3vmin;  animation-duration: 15s; animation-delay: 2s; }
+  .fizz span:nth-child(5) { left: 71%; width: 6vmin;  height: 6vmin;  animation-duration: 21s; animation-delay: 7s; }
+  .fizz span:nth-child(6) { left: 86%; width: 2.5vmin; height: 2.5vmin; animation-duration: 12s; animation-delay: 11s; }
+  .fizz span:nth-child(7) { left: 93%; width: 4vmin;  height: 4vmin;  animation-duration: 17s; animation-delay: 5s; }
+
+  .fizz span:nth-child(even) { border-color: var(--blue); }
+
+  @keyframes rise {
+    0%   { transform: translate(0, 0); opacity: 0; }
+    10%  { opacity: .28; }
+    50%  { transform: translate(2vmin, -60vh); }
+    90%  { opacity: .18; }
+    100% { transform: translate(-1vmin, -125vh); opacity: 0; }
+  }
+
+  main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 8vh 6vw 4vh;
+    position: relative;
+    z-index: 1;
+  }
+
+  .logo {
+    width: min(260px, 56vw);
+    height: auto;
+    margin-bottom: clamp(28px, 6vh, 56px);
+  }
+
+  /* Shown only if the logo file is missing */
+  .wordmark {
+    display: none;
+    font-family: "Amatic SC", sans-serif;
+    font-weight: 700;
+    font-size: clamp(1.4rem, 4vw, 2rem);
+    letter-spacing: .04em;
+    margin-bottom: clamp(28px, 6vh, 56px);
+  }
+
+  h1 {
+    font-family: "Amatic SC", "Arial Narrow", sans-serif;
+    font-weight: 700;
+    font-size: clamp(3.4rem, 12vw, 8.5rem);
+    line-height: .95;
+    letter-spacing: .01em;
+  }
+  h1 em { font-style: normal; color: var(--juice); }
+
+  .sub {
+    margin-top: clamp(18px, 3.5vh, 32px);
+    max-width: 44ch;
+    text-wrap: balance;
+    font-size: clamp(1.1rem, 2.4vw, 1.35rem);
+    line-height: 1.5;
+    letter-spacing: .01em;
+    color: var(--soft);
+  }
+
+  footer {
+    display: flex;
+    justify-content: center;
+    padding: 0 0 clamp(24px, 5vh, 44px);
+    position: relative;
+    z-index: 1;
+  }
+
+  footer a {
+    display: inline-flex;
+    padding: 10px;
+    color: var(--ink);
+    opacity: .55;
+    border-radius: 50%;
+    transition: opacity .2s ease, transform .2s ease, color .2s ease;
+  }
+  footer a:hover, footer a:focus-visible { opacity: 1; color: var(--blue); transform: translateY(-2px); }
+  footer a:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+  footer svg { width: 28px; height: 28px; display: block; fill: currentColor; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .fizz { display: none; }
+    footer a { transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="fizz" aria-hidden="true">
+  <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+</div>
+
+<main>
+  <img class="logo" src="cjboco-logo.png" alt="Creative Juices Bo. Co."
+       onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+  <div class="wordmark">Creative Juices Bo. Co.</div>
+
+  <h1>We build cool things<em>.</em></h1>
+  <p class="sub">Websites, apps, and the occasional odd experiment. Small batch, freshly squeezed.</p>
+</main>
+
+<footer>
+  <a href="https://github.com/cjboco" aria-label="Creative Juices Bo. Co. on GitHub" rel="noopener">
+    <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+  </a>
+</footer>
+
+</body>
+</html>
