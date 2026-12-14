@@ -295,8 +295,8 @@
     <img class="logo" src="cjboco-logo.png" alt=""
          onerror="this.style.display='none'">
     <svg class="logo-ring" viewBox="0 0 300 300" role="img" aria-label="Creative Juices Bottling Company">
-      <circle cx="28" cy="150" r="3.2" />
-      <circle cx="272" cy="150" r="3.2" />
+      <circle class="ring-dot-left" cx="28" cy="142" r="3.2" />
+      <circle class="ring-dot-right" cx="272" cy="142" r="3.2" />
       <g class="ring-letters" aria-hidden="true"></g>
     </svg>
   </div>
@@ -322,24 +322,24 @@
     const R = 122;
     const CX = 150;
     const CY = 150;
+    const TRACK = 9.8;       // Identical inter-letter spacing on top and bottom
+    const SPACE_WIDTH = 8.5; // Identical word space on top and bottom
     const measureCanvas = document.createElement("canvas");
     const ctx = measureCanvas.getContext("2d");
     ctx.font = '400 22px "Archivo Narrow", "Helvetica Neue Condensed", "Arial Narrow", sans-serif';
 
     ringGroup.textContent = "";
 
-    function placeArc(label, isTop, spanDeg) {
+    function placeArc(label, isTop) {
       const chars = Array.from(label.toUpperCase());
-      const widths = chars.map((ch) => (ch === " " ? 11 : ctx.measureText(ch).width));
-      const totalGlyphWidth = widths.reduce((a, b) => a + b, 0);
-      const targetArc = (spanDeg * Math.PI / 180) * R;
-      const track = (targetArc - totalGlyphWidth) / Math.max(1, chars.length - 1);
+      const widths = chars.map((ch) => (ch === " " ? SPACE_WIDTH : ctx.measureText(ch).width));
+      const totalArc = widths.reduce((a, b) => a + b, 0) + TRACK * Math.max(0, chars.length - 1);
 
-      let cursor = -targetArc / 2;
+      let cursor = -totalArc / 2;
       for (let i = 0; i < chars.length; i++) {
         const w = widths[i];
         const centerArc = cursor + w / 2;
-        cursor += w + track;
+        cursor += w + TRACK;
         if (chars[i] === " ") continue;
 
         const deg = (centerArc / R) * (180 / Math.PI) * (isTop ? 1 : -1);
@@ -353,10 +353,25 @@
         t.textContent = chars[i];
         ringGroup.appendChild(t);
       }
+
+      return (totalArc / 2) / R; // half-angle in radians
     }
 
-    placeArc("Creative Juices", true, 146);
-    placeArc("Bottling Company", false, 146);
+    const topHalfRad = placeArc("Creative Juices", true);
+    const botHalfRad = placeArc("Bottling Company", false);
+
+    // Place the two orange dots on the exact same circle, midway between top and bottom arcs
+    const dotAboveHorizRad = (botHalfRad - topHalfRad) / 2;
+    const dx = R * Math.cos(dotAboveHorizRad);
+    const dy = R * Math.sin(dotAboveHorizRad);
+    const leftDot = document.querySelector(".ring-dot-left");
+    const rightDot = document.querySelector(".ring-dot-right");
+    if (leftDot && rightDot) {
+      leftDot.setAttribute("cx", (CX - dx).toFixed(2));
+      leftDot.setAttribute("cy", (CY - dy).toFixed(2));
+      rightDot.setAttribute("cx", (CX + dx).toFixed(2));
+      rightDot.setAttribute("cy", (CY - dy).toFixed(2));
+    }
   }
 
   layoutLogoRing();
